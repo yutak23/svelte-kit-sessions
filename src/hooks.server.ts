@@ -1,7 +1,7 @@
-import type { Handle } from '@sveltejs/kit';
-import { sveltekitSessionHandle } from '$lib/index.js';
+import type { Handle } from '@sveltejs/kit/hooks';
+import { sveltekitSessionHandle } from './lib/index.js';
 
-declare module '$lib/index.js' {
+declare module './lib/index.js' {
 	interface SessionData {
 		user_id?: string;
 		name?: string;

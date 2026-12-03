@@ -1,10 +1,10 @@
 import { expect, test, type APIResponse } from '@playwright/test';
-import { parse, serialize } from 'cookie';
+import { parseCookie, stringifyCookie } from 'cookie';
 
 const parseCookieFromResponse = (cookie: APIResponse): Record<string, string> => {
 	const setCookie = cookie.headers()['set-cookie'];
 	if (!setCookie) return {};
-	const parsedCookie = parse(setCookie);
+	const parsedCookie = parseCookie(setCookie) as Record<string, string>;
 	if (setCookie.includes('HttpOnly;')) parsedCookie.HttpOnly = 'true';
 	return parsedCookie;
 };
@@ -49,7 +49,7 @@ test('after a session is created, maxAge is updated with each request to the ser
 
 	// 3
 	const existResponse2 = await request.post('/api/test/exist-session', {
-		headers: { cookie: serialize('connect.sid', saveCookie['connect.sid']) }
+		headers: { cookie: stringifyCookie({ 'connect.sid': saveCookie['connect.sid'] }) }
 	});
 	const { exits: exits2 } = (await existResponse2.json()) as { exits: boolean };
 	const exist2Cookie = parseCookieFromResponse(existResponse2);

@@ -1,6 +1,11 @@
 import type { RequestEvent } from '@sveltejs/kit';
-import type { CookieSerializeOptions } from 'cookie';
-import type { SessionCookieOptions, SessionData, Store, SveltekitSessionConfig } from './index.js';
+import type {
+	CookieSerializeOptions,
+	SessionCookieOptions,
+	SessionData,
+	Store,
+	SveltekitSessionConfig
+} from './index.js';
 import { sign, unsign } from './cookie-signature.js';
 import { uidSync } from './uid-safe.js';
 
