@@ -11,10 +11,13 @@ const isExist = (checkConfigPattern: string): boolean => {
 		.some((dirent) => dirent.name === `${checkConfigPattern}.test.ts`);
 };
 
+const port = 4173;
+const origin = `http://localhost:${port}`;
+
 const config: PlaywrightTestConfig = {
 	webServer: {
 		command: `CONFIG_PATTERN=${configPattern} yarn build && yarn preview`,
-		port: 4173,
+		port,
 		stdout: 'pipe',
 		stderr: 'pipe'
 	},
@@ -24,7 +27,13 @@ const config: PlaywrightTestConfig = {
 		? new RegExp(`/integration/${configPattern}(.test|.spec).[jt]s`)
 		: /default.test.ts/,
 	testIgnore: /\/lib\/.*\.test\.ts/,
-	reporter: 'list'
+	reporter: 'list',
+	use: {
+		baseURL: origin,
+		// Browsers send `Origin` on POST requests. Since SvelteKit 3, a POST without `Content-Type`
+		// and without a same-origin `Origin` header is rejected as a cross-site request (CSRF protection).
+		extraHTTPHeaders: { origin }
+	}
 };
 
 console.log(config);

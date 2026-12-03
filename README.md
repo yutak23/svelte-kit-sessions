@@ -33,9 +33,12 @@ $ pnpm add svelte-kit-sessions
 
 `svelte-kit-sessions` stores session data in a store, so a store is need (Store is optional and defaults to [_MemoryStore_](https://github.com/yutak23/svelte-kit-sessions/blob/main/src/lib/memory-store.ts) if omitted). You can find a list of compatible stores at [Compatible Session Stores](#compatible-session-stores).
 
+> **Note**: The examples below use the SvelteKit 3 import path for `Handle` (`@sveltejs/kit/hooks`).
+> On SvelteKit 1 or 2, import it from `@sveltejs/kit` instead: `import type { Handle } from '@sveltejs/kit';`
+
 ```ts
 // src/hooks.server.ts
-import type { Handle } from '@sveltejs/kit';
+import type { Handle } from '@sveltejs/kit/hooks';
 import { sveltekitSessionHandle } from 'svelte-kit-sessions';
 import RedisStore from 'svelte-kit-connect-redis';
 import { Redis } from 'ioredis';
@@ -55,8 +58,7 @@ or if you want to use it with your own handle, you can use [sequence](https://ki
 
 ```ts
 // src/hooks.server.ts
-import type { Handle } from '@sveltejs/kit';
-import { sequence } from '@sveltejs/kit/hooks';
+import { sequence, type Handle } from '@sveltejs/kit/hooks';
 import { sveltekitSessionHandle } from 'svelte-kit-sessions';
 import RedisStore from 'svelte-kit-connect-redis';
 import { Redis } from 'ioredis';
@@ -144,8 +146,8 @@ For example, "redirect to login if access does _not_ have a session after authen
 
 ```ts
 // src/hooks.server.ts
-import { redirect, type Handle } from '@sveltejs/kit';
-import { sequence } from '@sveltejs/kit/hooks';
+import { redirect } from '@sveltejs/kit';
+import { sequence, type Handle } from '@sveltejs/kit/hooks';
 import { sveltekitSessionHandle } from 'svelte-kit-sessions';
 import RedisStore from 'svelte-kit-connect-redis';
 import { Redis } from 'ioredis';
@@ -178,8 +180,8 @@ export const handle: Handle = sequence(
 
 ```ts
 // src/hooks.server.ts
-import { redirect, type Handle } from '@sveltejs/kit';
-import { sequence } from '@sveltejs/kit/hooks';
+import { redirect } from '@sveltejs/kit';
+import { sequence, type Handle } from '@sveltejs/kit/hooks';
 import { sveltekitSessionHandle } from 'svelte-kit-sessions';
 import RedisStore from 'svelte-kit-connect-redis';
 import { Redis } from 'ioredis';
