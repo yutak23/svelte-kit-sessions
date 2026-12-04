@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.0] - 2026-12-04
+
+- feat: support SvelteKit 3 ([#129](https://github.com/yutak23/svelte-kit-sessions/pull/129))
+  - add `^3.0.0` to the `@sveltejs/kit` peer dependency range (SvelteKit 1 and 2 remain supported)
+  - export the `CookieSerializeOptions` type; the type definitions no longer depend on the `cookie` package
+- chore: raise the minimum `svelte` peer dependency to `^5.16.0`
+- docs: README examples import `Handle` from `@sveltejs/kit/hooks` (SvelteKit 3)
+- chore: update dependencies
+
 ## [0.4.0] - 2024-11-13
 
 - chore: update dependencies
@@ -32,6 +41,7 @@ All notable changes to this project will be documented in this file.
 
 - First release
 
+[0.5.0]: https://github.com/yutak23/svelte-kit-sessions/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/yutak23/svelte-kit-sessions/compare/v0.3.2...v0.4.0
 [0.3.2]: https://github.com/yutak23/svelte-kit-sessions/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/yutak23/svelte-kit-sessions/compare/v0.3.0...v0.3.1
