@@ -66,7 +66,7 @@
 		"luxon": "^3.5.0",
 		"npm-check-updates": "^23.1.1",
 		"prettier": "^3.4.2",
-		"prettier-plugin-svelte": "^3.3.2",
+		"prettier-plugin-svelte": "^4.2.0",
 		"publint": "^0.2.12",
 		"svelte": "^5.60.0",
 		"svelte-check": "^4.7.9",
