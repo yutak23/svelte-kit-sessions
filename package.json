@@ -5,7 +5,7 @@
 	"author": "yutak23 <yuta.katayama.23+github@gmail.com> (https://github.com/yutak23)",
 	"repository": {
 		"type": "git",
-		"url": "git+ssh://git@github.com:yutak23/svelte-kit-sessions.git"
+		"url": "git+ssh://git@github.com/yutak23/svelte-kit-sessions.git"
 	},
 	"license": "MIT",
 	"scripts": {
