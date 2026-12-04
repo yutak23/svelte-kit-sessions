@@ -1,10 +1,10 @@
 import { expect, test, type APIResponse } from '@playwright/test';
-import { parse, serialize } from 'cookie';
+import { parseCookie, stringifyCookie } from 'cookie';
 
 const parseCookieFromResponse = (cookie: APIResponse): Record<string, string> => {
 	const setCookie = cookie.headers()['set-cookie'];
 	if (!setCookie) return {};
-	const parsedCookie = parse(setCookie);
+	const parsedCookie = parseCookie(setCookie) as Record<string, string>;
 	if (setCookie.includes('HttpOnly;')) parsedCookie.HttpOnly = 'true';
 	return parsedCookie;
 };
@@ -50,7 +50,7 @@ test('both maxAge and expires are set for the session', async ({ request }) => {
 
 	// 3
 	const existResponse2 = await request.post('/api/test/exist-session', {
-		headers: { cookie: serialize('connect.sid', saveCookie['connect.sid']) }
+		headers: { cookie: stringifyCookie({ 'connect.sid': saveCookie['connect.sid'] }) }
 	});
 	const { exits: exits2 } = (await existResponse2.json()) as { exits: boolean };
 	const existCookie2 = parseCookieFromResponse(existResponse2);
@@ -67,7 +67,7 @@ test('both maxAge and expires are set for the session', async ({ request }) => {
 	// 4
 	const regenerateResponse = await request.post('/api/test/regenerate-session', {
 		data: { user_id: 'user_id_regenerate', name: 'name_regenerate' },
-		headers: { cookie: serialize('connect.sid', saveCookie['connect.sid']) }
+		headers: { cookie: stringifyCookie({ 'connect.sid': saveCookie['connect.sid'] }) }
 	});
 	const { session_data: regenerateSessionData } = (await regenerateResponse.json()) as {
 		session_data: { user_id: string; name: string };

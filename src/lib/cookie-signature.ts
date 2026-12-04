@@ -6,12 +6,12 @@
  */
 
 /**
- * Convert a string to an ArrayBuffer
+ * Convert a string to a Uint8Array backed by an ArrayBuffer
  *
  * @param {string} str string to convert to ArrayBuffer (should be the session id)
- * @return {ArrayBuffer} buffer
+ * @return {Uint8Array<ArrayBuffer>} buffer
  */
-function str2ab(str: string): ArrayBuffer {
+function str2ab(str: string): Uint8Array<ArrayBuffer> {
 	const buffer = new Uint8Array(str.length);
 	for (let i = 0; i < str.length; i += 1) {
 		buffer[i] = str.charCodeAt(i);

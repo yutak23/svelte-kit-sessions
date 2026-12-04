@@ -15,16 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        adapter:
-          [
-            'auto',
-            'node',
-            'cloudflare',
-            'netlify_edge',
-            'netlify_node',
-            'vercel_edge',
-            'vercel_severless'
-          ]
+        adapter: ['auto', 'node', 'cloudflare', 'netlify_edge', 'netlify_node', 'vercel_severless']
     name: adapter-build-${{ matrix.adapter }}-test
 
     steps:

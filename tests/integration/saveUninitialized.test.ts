@@ -1,10 +1,10 @@
 import { expect, test, type APIResponse } from '@playwright/test';
-import { parse, serialize } from 'cookie';
+import { parseCookie, stringifyCookie } from 'cookie';
 
 const parseCookieFromResponse = (cookie: APIResponse): Record<string, string> => {
 	const setCookie = cookie.headers()['set-cookie'];
 	if (!setCookie) return {};
-	const parsedCookie = parse(setCookie);
+	const parsedCookie = parseCookie(setCookie) as Record<string, string>;
 	if (setCookie.includes('HttpOnly;')) parsedCookie.HttpOnly = 'true';
 	return parsedCookie;
 };
@@ -38,7 +38,7 @@ test('session is created without save', async ({ request }) => {
 	// 2
 	const isequalResponse = await request.post('/api/test/isequal-session', {
 		data: {},
-		headers: { cookie: serialize('my-session', existCookie['my-session']) }
+		headers: { cookie: stringifyCookie({ 'my-session': existCookie['my-session'] }) }
 	});
 	const { is_equal: isEqual } = (await isequalResponse.json()) as {
 		is_equal: boolean;
@@ -51,7 +51,7 @@ test('session is created without save', async ({ request }) => {
 	// 3
 	const setDataResponse = await request.post('/api/test/only-setData', {
 		data: { user_id: 'user_id_test', name: 'name_test' },
-		headers: { cookie: serialize('my-session', existCookie['my-session']) }
+		headers: { cookie: stringifyCookie({ 'my-session': existCookie['my-session'] }) }
 	});
 	const { session_data: setDataSessionData } = (await setDataResponse.json()) as {
 		session_data: { user_id: string; name: string };
@@ -63,7 +63,7 @@ test('session is created without save', async ({ request }) => {
 	// 4
 	const isequalResponse2 = await request.post('/api/test/isequal-session', {
 		data: { user_id: 'user_id_test', name: 'name_test' },
-		headers: { cookie: serialize('my-session', existCookie['my-session']) }
+		headers: { cookie: stringifyCookie({ 'my-session': existCookie['my-session'] }) }
 	});
 	const { is_equal: isEqual2 } = (await isequalResponse2.json()) as {
 		is_equal: boolean;
@@ -97,7 +97,7 @@ test('Automatic session creation again after deleting a session', async ({ reque
 	// 2
 	const setDataResponse = await request.post('/api/test/only-setData', {
 		data: { user_id: 'user_id_test', name: 'name_test' },
-		headers: { cookie: serialize('my-session', existCookie['my-session']) }
+		headers: { cookie: stringifyCookie({ 'my-session': existCookie['my-session'] }) }
 	});
 	const { session_data: setDataSessionData } = (await setDataResponse.json()) as {
 		session_data: { user_id: string; name: string };
@@ -109,7 +109,7 @@ test('Automatic session creation again after deleting a session', async ({ reque
 	// 3
 	const isequalResponse = await request.post('/api/test/isequal-session', {
 		data: { user_id: 'user_id_test', name: 'name_test' },
-		headers: { cookie: serialize('my-session', existCookie['my-session']) }
+		headers: { cookie: stringifyCookie({ 'my-session': existCookie['my-session'] }) }
 	});
 	const { is_equal: isEqual } = (await isequalResponse.json()) as {
 		is_equal: boolean;
@@ -119,7 +119,7 @@ test('Automatic session creation again after deleting a session', async ({ reque
 
 	// 4
 	const destroyResponse = await request.post('/api/test/destroy-session', {
-		headers: { cookie: serialize('my-session', existCookie['my-session']) }
+		headers: { cookie: stringifyCookie({ 'my-session': existCookie['my-session'] }) }
 	});
 	const destroyCookie = parseCookieFromResponse(destroyResponse);
 	expect(destroyResponse.status()).toBe(200);

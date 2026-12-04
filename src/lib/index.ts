@@ -1,5 +1,4 @@
-import type { Handle } from '@sveltejs/kit';
-import type { CookieSerializeOptions } from 'cookie';
+import type { Cookies, RequestEvent } from '@sveltejs/kit';
 import Session from './session.js';
 import MemoryStore from './memory-store.js';
 
@@ -15,6 +14,17 @@ declare global {
 		// interface Platform {}
 	}
 }
+
+/**
+ * Options for serializing the session cookie, i.e. the options that SvelteKit's `cookies.set` accepts
+ * (they are passed to the `cookie` package). `path` is optional here because a default is applied.
+ *
+ * It is derived from the installed SvelteKit's `Cookies` type instead of being imported from `cookie`,
+ * because SvelteKit 1/2 use `cookie` v0 (`CookieSerializeOptions`) and SvelteKit 3 uses `cookie` v2 (`SerializeOptions`).
+ */
+export type CookieSerializeOptions = Omit<NonNullable<Parameters<Cookies['set']>[2]>, 'path'> & {
+	path?: string;
+};
 
 export interface SveltekitSessionConfig {
 	/**
@@ -150,6 +160,18 @@ export interface Store {
 	 */
 	touch(id: string, ttl: number): Promise<void>;
 }
+
+type MaybePromise<T> = T | Promise<T>;
+
+/**
+ * Structurally compatible with SvelteKit's `Handle` type.
+ * It is defined here because `Handle` is exported from `@sveltejs/kit` in SvelteKit 1/2
+ * but from `@sveltejs/kit/hooks` in SvelteKit 3, so no single import works for all supported versions.
+ */
+type Handle = (input: {
+	event: RequestEvent;
+	resolve: (event: RequestEvent) => MaybePromise<Response>;
+}) => MaybePromise<Response>;
 
 const memoryStore = new MemoryStore();
 

@@ -21,7 +21,8 @@ const mockEvent = {
 		getAll: vi.fn(),
 		set: vi.fn(),
 		delete: vi.fn(),
-		serialize: vi.fn()
+		serialize: vi.fn(),
+		parse: vi.fn()
 	}
 };
 

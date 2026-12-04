@@ -1,10 +1,10 @@
 import { expect, test, type APIResponse } from '@playwright/test';
-import { parse, serialize } from 'cookie';
+import { parseCookie, stringifyCookie } from 'cookie';
 
 const parseCookieFromResponse = (cookie: APIResponse): Record<string, string> => {
 	const setCookie = cookie.headers()['set-cookie'];
 	if (!setCookie) return {};
-	const parsedCookie = parse(setCookie);
+	const parsedCookie = parseCookie(setCookie) as Record<string, string>;
 	if (setCookie.includes('HttpOnly;')) parsedCookie.HttpOnly = 'true';
 	return parsedCookie;
 };
@@ -47,7 +47,7 @@ test('session is created by saving', async ({ request }) => {
 
 	// 3
 	const existResponse2 = await request.post('/api/test/exist-session', {
-		headers: { cookie: serialize('connect.sid', saveCookie['connect.sid']) }
+		headers: { cookie: stringifyCookie({ 'connect.sid': saveCookie['connect.sid'] }) }
 	});
 	const { exits: exits2 } = (await existResponse2.json()) as { exits: boolean };
 	expect(existResponse2.status()).toBe(200);
@@ -56,7 +56,7 @@ test('session is created by saving', async ({ request }) => {
 	// 4
 	const isequalResponse = await request.post('/api/test/isequal-session', {
 		data: { user_id: 'user_id_test', name: 'name_test' },
-		headers: { cookie: serialize('connect.sid', saveCookie['connect.sid']) }
+		headers: { cookie: stringifyCookie({ 'connect.sid': saveCookie['connect.sid'] }) }
 	});
 	const { is_equal: isEqual } = (await isequalResponse.json()) as {
 		is_equal: boolean;
@@ -121,7 +121,7 @@ test('session can be regenerated', async ({ request }) => {
 
 	// 3
 	const existResponse2 = await request.post('/api/test/exist-session', {
-		headers: { cookie: serialize('connect.sid', saveCookie['connect.sid']) }
+		headers: { cookie: stringifyCookie({ 'connect.sid': saveCookie['connect.sid'] }) }
 	});
 	const { exits: exits2 } = (await existResponse2.json()) as { exits: boolean };
 	expect(existResponse2.status()).toBe(200);
@@ -130,7 +130,7 @@ test('session can be regenerated', async ({ request }) => {
 	// 4
 	const isequalResponse = await request.post('/api/test/isequal-session', {
 		data: { user_id: 'user_id_test', name: 'name_test' },
-		headers: { cookie: serialize('connect.sid', saveCookie['connect.sid']) }
+		headers: { cookie: stringifyCookie({ 'connect.sid': saveCookie['connect.sid'] }) }
 	});
 	const { is_equal: isEqual } = (await isequalResponse.json()) as {
 		is_equal: boolean;
@@ -141,7 +141,7 @@ test('session can be regenerated', async ({ request }) => {
 	// 5
 	const regenerateResponse = await request.post('/api/test/regenerate-session', {
 		data: { user_id: 'user_id_regenerate', name: 'name_regenerate' },
-		headers: { cookie: serialize('connect.sid', saveCookie['connect.sid']) }
+		headers: { cookie: stringifyCookie({ 'connect.sid': saveCookie['connect.sid'] }) }
 	});
 	const { session_data: regenerateSessionData } = (await regenerateResponse.json()) as {
 		session_data: { user_id: string; name: string };
@@ -158,7 +158,7 @@ test('session can be regenerated', async ({ request }) => {
 
 	// 6
 	const existResponse3 = await request.post('/api/test/exist-session', {
-		headers: { cookie: serialize('connect.sid', regenerateCookie['connect.sid']) }
+		headers: { cookie: stringifyCookie({ 'connect.sid': regenerateCookie['connect.sid'] }) }
 	});
 	const { exits: exits3 } = (await existResponse3.json()) as { exits: boolean };
 	expect(existResponse3.status()).toBe(200);
@@ -167,7 +167,7 @@ test('session can be regenerated', async ({ request }) => {
 	// 7
 	const isequalResponse2 = await request.post('/api/test/isequal-session', {
 		data: { user_id: 'user_id_regenerate', name: 'name_regenerate' },
-		headers: { cookie: serialize('connect.sid', regenerateCookie['connect.sid']) }
+		headers: { cookie: stringifyCookie({ 'connect.sid': regenerateCookie['connect.sid'] }) }
 	});
 	const { is_equal: isEqual2 } = (await isequalResponse2.json()) as {
 		is_equal: boolean;
@@ -201,7 +201,7 @@ test('session can be destroyed', async ({ request }) => {
 
 	// 3
 	const existResponse2 = await request.post('/api/test/exist-session', {
-		headers: { cookie: serialize('connect.sid', saveCookie['connect.sid']) }
+		headers: { cookie: stringifyCookie({ 'connect.sid': saveCookie['connect.sid'] }) }
 	});
 	const { exits: exits2 } = (await existResponse2.json()) as { exits: boolean };
 	expect(existResponse2.status()).toBe(200);
@@ -209,7 +209,7 @@ test('session can be destroyed', async ({ request }) => {
 
 	// 4
 	const destroyResponse = await request.post('/api/test/destroy-session', {
-		headers: { cookie: serialize('connect.sid', saveCookie['connect.sid']) }
+		headers: { cookie: stringifyCookie({ 'connect.sid': saveCookie['connect.sid'] }) }
 	});
 	const destroyCookie = parseCookieFromResponse(destroyResponse);
 	expect(destroyResponse.status()).toBe(200);
